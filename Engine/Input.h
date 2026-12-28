@@ -18,7 +18,8 @@ enum Key
     KEY_BACKSPACE,
     KEY_CTRL_Q,
 
-    KEY_UNKNOWN
+    KEY_COUNT,
+    KEY_UNKNOWN = KEY_COUNT
 };
 
 enum MouseButton
@@ -33,30 +34,35 @@ enum MouseButton
 
 class Input
 {
+public:
+    static void Init();
 
-    private:
-        static bool keys[256];
+    static void Shutdown();
 
-    public:
+    static void Update();
 
-        static void Init();
+    // Returns the last key event from the current frame.
+    static Key GetKey();
 
-        static void Shutdown();
+    // True only in the frame when the key goes from up to down.
+    static bool IsKeyPressed(Key key);
 
-        static void Update();
+    // True when the key has an input event in the current frame.
+    static bool IsKeyDown(Key key);
 
-        static Key GetKey();
+    // True in the frame when a held key expires after no more input events.
+    static bool IsKeyReleased(Key key);
 
-        static bool IsKeyPressed(Key key);
+    // Mouse coordinates are 0-based screen cells.
+    static int GetMouseX();
 
-        static int GetMouseX();
+    static int GetMouseY();
 
+    // Returns the held mouse button. Wheel values last for one frame.
+    static MouseButton GetMouseButton();
 
-        static int GetMouseY();
-
-        static MouseButton GetMouseButton();
-
-        static bool IsMousePressed(MouseButton button);
+    // True only in the frame when the button or wheel is pressed.
+    static bool IsMousePressed(MouseButton button);
 };
 
 #endif

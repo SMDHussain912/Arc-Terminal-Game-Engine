@@ -1,28 +1,25 @@
-#if CONSOLE_H
+#ifndef CONSOLE_H
 #define CONSOLE_H
-#include <vector>
+
 class Console
 {
-    private:
-        static int Height;
-        static int Width;
-        static std::vector<std::vector<char>> console;
-    public:
-        static void Init();
+public:
+    static void Init();
 
-        static void Shutdown();
+    static void Shutdown();
 
-        static void Clear();
+    static void Clear();
 
-        static void MoveCursor(int x, int y);
+    // Move the cursor to a 0-based screen cell.
+    static void MoveCursor(int x, int y);
 
-        static void HideCursor();
+    static void HideCursor();
 
-        static void ShowCursor();
+    static void ShowCursor();
 
-        static void Debug(const char* text);
+    static void Debug(const char* text);
 
-        static void Error(const char* text);
+    static void Error(const char* text);
 };
 
 #endif
